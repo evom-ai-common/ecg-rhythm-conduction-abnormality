@@ -1,0 +1,30 @@
+experiment:
+  name: rhythm_conduction_abnormality
+
+seed: 42
+
+model:
+  arch: resnet34
+
+training:
+  lr: 0.001
+  weight_decay: 0.0001
+  max_iterations: 50000
+  val_interval: 500
+  batch_size: 128
+  grad_clip: 1.0
+  patience: 5
+
+data:
+  datasets:
+    - metadata_path: /path/to/curated/metadata.json
+      csv_path: /path/to/curated/curated_cases.csv
+
+# Optional backbone checkpoint to fine-tune from; null trains from scratch.
+finetune:
+  from_checkpoint: null
+
+system:
+  device: cuda
+  num_workers: 8
+  pin_memory: true
